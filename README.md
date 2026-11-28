@@ -43,6 +43,22 @@ Page publiée : <https://henri421.github.io/combinaisons-actions/>.
 - **Note de calcul** HTML imprimable : les mêmes tableaux que l'écran, produits par les mêmes
   fonctions.
 
+## Moteur importable
+
+Depuis la v0.3.0, le noyau (`src/`) est aussi le **moteur d'actions commun** de la suite : un
+outil qui reçoit des charges par action (G, Q, S, W…) les combine avec lui au lieu de recoder
+γ et ψ.
+
+```json
+"devDependencies": { "combinaisons-actions": "github:henri421/combinaisons-actions#v0.3.0" }
+```
+
+```ts
+import { en1990Recommande, genererCombinaisons, combinerEffets, enveloppes } from 'combinaisons-actions';
+```
+
+`tests/api.test.ts` fixe la liste des noms exportés.
+
 ## Hors périmètre
 
 Combinaisons sismiques (6.12b), précontrainte, ponts (annexe A2), annexes nationales (profil
