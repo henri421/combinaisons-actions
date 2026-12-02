@@ -56,7 +56,7 @@
           <fieldset>
             <legend>Effects (optional)</legend>
             <label class="large"
-              ><span>Names of the effects, separated by “;” (e.g. N ; M ; V)</span
+              ><span data-aide="nomsEffets">Names of the effects, separated by “;” (e.g. N ; M ; V)</span
               ><input type="text" data-champ="nomsEffets"
             /></label>
             <p class="note">
@@ -68,25 +68,25 @@
           <fieldset>
             <legend>Options</legend>
             <label
-              ><span>ULS STR/GEO</span>
+              ><span data-aide="formule">ULS STR/GEO</span>
               <select data-option="formule">
                 <option value="6.10">expression (6.10)</option>
                 <option value="6.10ab">(6.10a) and (6.10b)</option>
               </select>
             </label>
-            <label class="case"><input type="checkbox" data-option="equ" /><span>ULS EQU (set A)</span></label>
-            <label class="case"><input type="checkbox" data-option="geoC" /><span>ULS GEO, set C (approaches 1 and 3)</span></label>
-            <label class="case"><input type="checkbox" data-option="accidentelle" /><span>ULS accidental (6.11b)</span></label>
+            <label class="case"><input type="checkbox" data-option="equ" /><span data-aide="equ">ULS EQU (set A)</span></label>
+            <label class="case"><input type="checkbox" data-option="geoC" /><span data-aide="geoC">ULS GEO, set C (approaches 1 and 3)</span></label>
+            <label class="case"><input type="checkbox" data-option="accidentelle" /><span data-aide="accidentelle">ULS accidental (6.11b)</span></label>
             <label
-              ><span>Leading action in accidental combinations</span>
+              ><span data-aide="psiAccidentelle">Leading action in accidental combinations</span>
               <select data-option="psiAccidentelle">
                 <option value="psi1">&psi;<sub>1</sub> Q<sub>k,1</sub></option>
                 <option value="psi2">&psi;<sub>2</sub> Q<sub>k,1</sub></option>
               </select>
             </label>
-            <label class="case"><input type="checkbox" data-option="els" /><span>SLS characteristic, frequent, quasi-permanent</span></label>
+            <label class="case"><input type="checkbox" data-option="els" /><span data-aide="els">SLS characteristic, frequent, quasi-permanent</span></label>
             <label class="case"
-              ><input type="checkbox" data-option="variablesFavorables" /><span
+              ><input type="checkbox" data-option="variablesFavorables" /><span data-aide="variablesFavorables"
                 >Also consider each variable action absent (favourable)</span
               ></label
             >
@@ -99,7 +99,7 @@
               “value imposed by the user” in the note.
             </p>
             <label
-              ><span>National annex</span><select data-champ="annexe"></select
+              ><span data-aide="annexe">National annex</span><select data-champ="annexe"></select
             ></label>
             <p class="avertissement" data-role="bandeau-annexe" hidden></p>
             <div data-role="coefficients"></div>
@@ -112,7 +112,7 @@
               action, in a snow group and a wind group.
             </p>
             <label
-              ><span>Site altitude</span>
+              ><span data-aide="categorie-neige">Site altitude</span>
               <select data-role="categorie-neige">
                 <option value="neige">≤ 1000 m</option>
                 <option value="neige-haute">&gt; 1000 m</option>
