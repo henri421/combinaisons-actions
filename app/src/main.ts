@@ -26,7 +26,7 @@ import { noteDuCalcul } from './note';
 import { phrase, textes } from './textes';
 import './style.css';
 import { brancherAides, brancherColonnes, langueCourante } from 'aedificium-ui';
-import { aide } from './aides';
+import { aide, attributAide } from './aides';
 
 // La langue d'abord : tout rendu la lit (`index.html` ou `en/index.html`).
 definirLangue(langueDuDocument(document));
@@ -139,8 +139,8 @@ function rendreEditeur(): void {
   const noms = nomsDesEffets(saisie);
   const e = textes().entetes;
   zones.editeur.innerHTML =
-    `<table class="actions"><thead><tr><th>${e.id}</th><th>${e.nom}</th><th>${e.nature}</th><th>${e.categorie}</th><th>${e.groupe}</th>` +
-    noms.map((n) => `<th>${notationHtml(n)}</th>`).join('') +
+    `<table class="actions"><thead><tr><th${attributAide('actions/id')}>${e.id}</th><th${attributAide('actions/nom')}>${e.nom}</th><th${attributAide('actions/nature')}>${e.nature}</th><th${attributAide('actions/categorie')}>${e.categorie}</th><th${attributAide('actions/groupe')}>${e.groupe}</th>` +
+    noms.map((n) => `<th${attributAide('actions/effet')}>${notationHtml(n)}</th>`).join('') +
     '<th></th></tr></thead><tbody>' +
     saisie.actions.map((l, i) => ligneEditeur(l, i, noms)).join('') +
     '</tbody></table>';

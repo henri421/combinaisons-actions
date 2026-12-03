@@ -10,6 +10,7 @@
 
 import { echapper, lireNombre, nombreAffiche, notationHtml, valeurLu, type AnnexeNationale } from 'aedificium-ui';
 import { CATEGORIES, en1990Recommande, type Categorie, type ProfilCombinaisons, type ValeurSourcee } from '../../src/index';
+import { attributAide } from './aides';
 import { sourceAffichee, textes } from './textes';
 
 /** Partie de l'Eurocode du profil, telle que la bibliotheque la nomme. */
@@ -121,9 +122,10 @@ export function champsCoefficientsHtml(): string {
   const t = textes();
   const recommande = en1990Recommande();
   const clauseDeCle = (cle: string): string => sourceAffichee(clauseDe(reperer(recommande, cle).source));
-  const champ = (cle: string): string =>
-    `<input type="text" inputmode="decimal" data-coef="${cle}" aria-label="${echapper(`${symboleDe(cle)}, ${libelleDe(cle)}`)}" />`;
-  const entetes = (premiere: string, noms: string[]): string => `<tr><th>${premiere}</th>${noms.map((n) => `<th>${notationHtml(n)}</th>`).join('')}</tr>`;
+  const champ = (cle: string, aideChamp = ''): string =>
+    `<input type="text" inputmode="decimal" data-coef="${cle}"${aideChamp} aria-label="${echapper(`${symboleDe(cle)}, ${libelleDe(cle)}`)}" />`;
+  const entetes = (premiere: string, noms: string[], cles: string[]): string =>
+    `<tr><th>${premiere}</th>${noms.map((n, i) => `<th${attributAide(cles[i])}>${notationHtml(n)}</th>`).join('')}</tr>`;
 
   const lignesPsi = CATEGORIES.map(
     (c) =>
@@ -135,10 +137,11 @@ export function champsCoefficientsHtml(): string {
       `<tr><th scope="row">${notationHtml(t.annexe.jeu(NOM_JEU[j]))} <span class="clause">${clauseDeCle(`gSup:${j}`)}</span></th>` +
       `<td>${champ(`gSup:${j}`)}</td><td>${champ(`gInf:${j}`)}</td><td>${champ(`gQ:${j}`)}</td></tr>`,
   ).join('');
-  const ligneXi = `<tr><th scope="row">${notationHtml(t.annexe.xi)} <span class="clause">${clauseDeCle('xi')}</span></th><td>${champ('xi')}</td><td></td><td></td></tr>`;
+  // Le champ de xi porte sa propre aide : sans cela, il heriterait de l'en-tete de la colonne gamma_G,sup.
+  const ligneXi = `<tr><th scope="row">${notationHtml(t.annexe.xi)} <span class="clause">${clauseDeCle('xi')}</span></th><td>${champ('xi', attributAide('coef/xi'))}</td><td></td><td></td></tr>`;
 
   return (
-    `<div class="defilement"><table class="zones"><thead>${entetes(t.entetes.categorie, ['psi_0', 'psi_1', 'psi_2'])}</thead><tbody>${lignesPsi}</tbody></table></div>` +
-    `<div class="defilement"><table class="zones"><thead>${entetes(t.entetes.jeu, ['gamma_G,sup', 'gamma_G,inf', 'gamma_Q'])}</thead><tbody>${lignesJeux}${ligneXi}</tbody></table></div>`
+    `<div class="defilement"><table class="zones"><thead>${entetes(t.entetes.categorie, ['psi_0', 'psi_1', 'psi_2'], ['coef/psi0', 'coef/psi1', 'coef/psi2'])}</thead><tbody>${lignesPsi}</tbody></table></div>` +
+    `<div class="defilement"><table class="zones"><thead>${entetes(t.entetes.jeu, ['gamma_G,sup', 'gamma_G,inf', 'gamma_Q'], ['coef/gSup', 'coef/gInf', 'coef/gQ'])}</thead><tbody>${lignesJeux}${ligneXi}</tbody></table></div>`
   );
 }

@@ -20,7 +20,10 @@ const FR = lire('../../app/index.html');
 const EN = lire('../../app/en/index.html');
 
 /** HTML des libelles generes par l'app (listes, tableaux). */
-const generes = (): string => '';
+const generes = (): string =>
+  ['actions/id', 'actions/nom', 'actions/nature', 'actions/categorie', 'actions/groupe', 'actions/effet', 'coef/psi0', 'coef/psi1', 'coef/psi2', 'coef/gSup', 'coef/gInf', 'coef/gQ', 'coef/xi']
+    .map((c) => `<span data-aide="${c}"></span>`)
+    .join('');
 
 describe('infobulles des champs', () => {
   it('les deux pages portent les memes cles, et toutes ont un texte', () => {
